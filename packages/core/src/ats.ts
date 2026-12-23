@@ -8,7 +8,7 @@
  * page is almost never the job board. Three failure modes showed up in a single run,
  * and each one silently produces a WRONG ANSWER rather than an error:
  *
- *  1. **The page renders an empty board.** RS21's careers page shows a "Job Board"
+ *  1. **The page renders an empty board.** One firm's careers page shows a "Job Board"
  *     heading and zero listings, because the listings live inside an ADP Workforce Now
  *     web component. The cid/ccId sit in the HTML; the roles do not. Reading the page
  *     yields nothing and looks like "no open roles" — they had eleven.
@@ -551,10 +551,10 @@ function tag(xml: string, name: string): string | undefined {
 }
 
 /**
- * Does this board look like the RS21 shape — an AI-platform requisition sitting inside
+ * Does this board match the hiring fingerprint — an AI-platform requisition sitting inside
  * a cluster of senior data/engineering roles?
  *
- * Derived from the account that converted: the tell was never "hires AI people". It was
+ * The tell was never "hires AI people". It was
  * an AI-platform req alongside data engineering and systems architecture, staffed
  * exclusively at principal/senior level. A lone "software engineer" matches half the
  * economy, so the combination is the signal and is what this returns.
@@ -568,7 +568,7 @@ export function matchesHiringFingerprint(jobs: AtsJob[]): {
     /\b(ai|ml)\b|artificial intelligence|machine learning|\bllm\b|genai|generative ai|\brag\b/i;
   // Go-to-market and people titles carry the word "AI" without building anything: cvpcorp's
   // "Federal AI Sales Executive" fired the AI leg on 2026-09-15 beside one data engineer
-  // and reported the RS21 shape at a firm with no AI builder open. An AI seller or
+  // and reported a match at a firm with no AI builder open. An AI seller or
   // evangelist may be a signal of a different kind, but it is not the platform requisition
   // this fingerprint exists to find, so it never satisfies the AI leg. Support roles are
   // not filtered — no data-engineer title is a sales title.

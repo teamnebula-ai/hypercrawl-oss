@@ -762,7 +762,7 @@ async function main(): Promise<void> {
           }
           // REST crawl shim: `POST /crawl { url, waitUntil?, actions?, format? }`
           // -> `{ html, markdown }`. Mirrors the hypercrawl_crawl MCP tool but over
-          // plain REST so the cliqk brand-deal apply driver can drive a page
+          // plain REST so an external client can drive a page
           // (fill/click) and read it back without speaking MCP JSON-RPC.
           if (req.method === "POST" && (req.url === "/crawl" || (req.url ?? "").startsWith("/crawl?"))) {
               try {
@@ -818,8 +818,8 @@ async function main(): Promise<void> {
           }
           // REST apply route: `POST /apply { url, profile, confirm?, context?, backend?, headless?,
           // driver?, storageState?, maxSteps?, maxUsd? }` -> the dry-run PREVIEW (default) or the
-          // submission result. Mirrors the hypercrawl_apply MCP tool over plain REST so the cliqk
-          // creator-outbound apply driver can execute an application without speaking MCP JSON-RPC.
+          // submission result. Mirrors the hypercrawl_apply MCP tool over plain REST so an
+          // external client can execute an application without speaking MCP JSON-RPC.
           // SAFETY: `confirm` is threaded VERBATIM via buildApplyConfig — a real submit fires ONLY
           // on confirm:true; omitted => dry-run. The gate lives in the orchestrator core, not here.
           if (req.method === "POST" && (req.url === "/apply" || (req.url ?? "").startsWith("/apply?"))) {
