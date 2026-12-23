@@ -24,8 +24,8 @@ import {
 // "no openings" — the real board had eleven.
 const ADP_COMPONENT = `
 <h2>Job Board</h2>
-<recruitment-current-openings cid="2bc5c215-45f7-45eb-ac14-3ff3df50c280"
-  ccid="9202792485934_3" host="DP" locale="en_US" current-openings-count="11"
+<recruitment-current-openings cid="00000000-1111-4222-8333-444444444444"
+  ccid="1234567890123_4" host="DP" locale="en_US" current-openings-count="11"
   total-openings="11" class="hydrated"></recruitment-current-openings>`;
 
 // Greenhouse proven by gh_jid, with the token nowhere on the page because job posts
@@ -73,8 +73,8 @@ describe("detectAts", () => {
   it("reads cid and ccId out of an ADP web component", () => {
     const d = detectAts(ADP_COMPONENT);
     expect(d.vendor).toBe("adp");
-    expect(d.token).toBe("2bc5c215-45f7-45eb-ac14-3ff3df50c280");
-    expect(d.params?.ccId).toBe("9202792485934_3");
+    expect(d.token).toBe("00000000-1111-4222-8333-444444444444");
+    expect(d.params?.ccId).toBe("1234567890123_4");
   });
 
   it("identifies Greenhouse from gh_jid even though the token is absent", () => {
@@ -166,11 +166,11 @@ describe("jobsEndpoint", () => {
     expect(
       jobsEndpoint({
         vendor: "adp",
-        token: "2bc5c215-45f7-45eb-ac14-3ff3df50c280",
-        params: { ccId: "9202792485934_3" },
+        token: "00000000-1111-4222-8333-444444444444",
+        params: { ccId: "1234567890123_4" },
         signals: [],
       }),
-    ).toContain("cid=2bc5c215-45f7-45eb-ac14-3ff3df50c280&ccId=9202792485934_3");
+    ).toContain("cid=00000000-1111-4222-8333-444444444444&ccId=1234567890123_4");
   });
 
   it("addresses an iCIMS board at the host that was detected", () => {
@@ -269,7 +269,7 @@ describe("matchesHiringFingerprint", () => {
   const titles = (t: string[]): AtsJob[] => t.map((title) => ({ title }));
 
   it("does not let a sales or marketing title carry the AI leg", () => {
-    // cvpcorp.com, 2026-09-15: this pair reported the RS21 shape at a firm with no AI
+    // cvpcorp.com, 2026-09-15: this pair reported a match at a firm with no AI
     // builder open. The seller is a different kind of signal, not this one.
     const r = matchesHiringFingerprint(
       titles(["Federal AI Sales Executive", "Senior Data Engineer", "AI Evangelist"]),

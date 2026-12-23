@@ -93,20 +93,20 @@ describe("sweepDomain", () => {
   });
 
   it("says needs_render for an HTML-only board instead of reporting zero jobs", async () => {
-    // The RS21 shape: the page carries the ADP identifiers, the roles are behind a
+    // The empty-shell shape: the page carries the ADP identifiers, the roles are behind a
     // web component. Reporting 0 here would read as "no openings" — they had 11.
     const r = await sweepDomain(
-      "rs21.io",
+      "example.com",
       fetcherFor({
-        "https://rs21.io/careers": {
+        "https://example.com/careers": {
           status: 200,
-          body: `<recruitment-current-openings cid="2bc5c215-45f7-45eb-ac14-3ff3df50c280" ccid="9202792485934_3"></recruitment-current-openings>`,
+          body: `<recruitment-current-openings cid="00000000-1111-4222-8333-444444444444" ccid="1234567890123_4"></recruitment-current-openings>`,
         },
       }),
     );
     expect(r.status).toBe("needs_render");
     expect(r.vendor).toBe("adp");
-    expect(r.boardUrl).toContain("cid=2bc5c215-45f7-45eb-ac14-3ff3df50c280");
+    expect(r.boardUrl).toContain("cid=00000000-1111-4222-8333-444444444444");
     expect(r.jobCount).toBeUndefined();
   });
 

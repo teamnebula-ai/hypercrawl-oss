@@ -43,8 +43,8 @@ import type { ElementRef } from "./types.js";
  * The creator's structured profile the form is filled from. Defined here (the agent package
  * that consumes it) rather than in `@hypercrawl/shared`: the spec says it "may live in
  * `@hypercrawl/shared`", and keeping it next to the field-map + orchestrator that are its
- * only consumers avoids a cross-package type hop for a Batch-4-local shape. The Cliqk port
- * (task #6) imports it from `@hypercrawl/agent` along with `executeApplication`.
+ * only consumers avoids a cross-package type hop for a Batch-4-local shape. Callers
+ * import it from `@hypercrawl/agent` along with `executeApplication`.
  */
 export interface CreatorProfile {
   /**
